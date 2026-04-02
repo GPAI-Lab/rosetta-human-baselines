@@ -1,0 +1,15 @@
+id,task,model,performance,Scores,log viewer,logs,job,started_at,Status,Manual evaluation,task version,note,source
+DecxFvdFtFuD8fIyQhpv1K,FrontierMath-2025-02-28-Private,Human_Committee of Domain Experts,0.35,,,,,,,,,solved collectively across all teams (40 exceptional math undergraduates and subject-matter experts) in four and a half hours and with internet access,EpochAI
+HGKiExX7g7qZlWw27BMjkR,GPQA diamond,Human_Domain Expert,0.812,,,,,,,,,experts who have or are pursuing PhDs in the corresponding domains,https://arxiv.org/pdf/2311.12022
+WG7CRQVf1Gx9NTpIIfWU9w,GPQA diamond,Human_Skilled Generalist,0.219,,,,,,,,,highly skilled and incentivized non-experts who have or are pursuing PhDs in other domains,https://arxiv.org/pdf/2311.12022
+zcL8qf0KbTFn6jMNeR05qu,GPQA diamond,Human_Domain Expert,0.697,,,,,,,,,PhD-level experts recruited by OpenAI,EpochAI
+5Vhh667FCVuwieWFw9BYyM,GSM8K,Human_Skilled Generalist,0.9677,,,,,,,,,qualified human annotators who have passed a qualification exam with at least a bachelor’sdegree,https://aclanthology.org/2024.acl-long.163.pdf
+ixfKhGOqNxZUhJbz9uAW5F,GeoBench,Human_Top Performer,0.9,,,,,,,,,top player,https://geobench.org/
+WxrW5hpcyczV42NJUfVVZP,MATH level 5,Human_Top Performer,0.9,,,,,,,,,Terence Tao three-time IMO gold medalist,https://arxiv.org/pdf/2103.03874v1
+d6Kz3aplBPNTcltZaegfwR,MATH level 5,Human_Skilled Generalist,0.4,,,,,,,,,one computer science PhD student,https://arxiv.org/pdf/2103.03874v1
+DnuiHshxVQxmsPA0xXU3T6,MMLU,Human_Domain Expert,0.898,,,,,,,,,score is an estimation from the authors,https://arxiv.org/pdf/2009.03300v3
+XdgskhgVlUozrYU3AMJ92L,MMLU,Human_Average Human,0.345,,,,,,,,,MTurk,https://arxiv.org/pdf/2009.03300v3
+H6ZvFE9xqh5WXehyFNsuTh,ScienceQA,Human_Average Human,0.884,,,,,,,,,MTurk with high school or higher degree and who have passed the qualification examples,https://arxiv.org/pdf/2209.09513
+ypaKUVMxqjH6giLOKSzUVs,OSWorld,Human_Skilled Generalist,0.724,,,,,,,,,Computer science college students but not familiar with the software,https://arxiv.org/pdf/2404.07972
+KTvCgqwzPB4s1b8EeRacBL,PRBench Finance,Human_Committee of Domain Experts,0.796,,,,,,,,,agreement between human experts,https://arxiv.org/pdf/2511.11562v1
+9g3QM1JBf0FACqTzP6pDSg,TriviaQA,Human_Average Human,0.797,,,,,,,,,human performance level,https://arxiv.org/pdf/1705.03551v2

@@ -1,0 +1,39 @@
+id,task,model,performance,Scores,log viewer,logs,job,started_at,Status,Manual evaluation,task version,note,source
+DecxFvdFtFuD8fIyQhpv1K,FrontierMath-2025-02-28-Private,Human_Committee of Domain Experts,0.35,,,,,,,,,solved collectively across all teams (40 exceptional math undergraduates and subject-matter experts) in four and a half hours and with internet access,EpochAI
+HGKiExX7g7qZlWw27BMjkR,GPQA diamond,Human_Domain Expert,0.812,,,,,,,,,experts who have or are pursuing PhDs in the corresponding domains,https://arxiv.org/pdf/2311.12022
+WG7CRQVf1Gx9NTpIIfWU9w,GPQA diamond,Human_Skilled Generalist,0.219,,,,,,,,,highly skilled and incentivized non-experts who have or are pursuing PhDs in other domains,https://arxiv.org/pdf/2311.12022
+zcL8qf0KbTFn6jMNeR05qu,GPQA diamond,Human_Domain Expert,0.697,,,,,,,,,PhD-level experts recruited by OpenAI,EpochAI
+5Vhh667FCVuwieWFw9BYyM,GSM8K,Human_Skilled Generalist,0.9677,,,,,,,,,qualified human annotators who have passed a qualification exam with at least a bachelor’sdegree,https://aclanthology.org/2024.acl-long.163.pdf
+ixfKhGOqNxZUhJbz9uAW5F,GeoBench,Human_Top Performer,0.9,,,,,,,,,top player,https://geobench.org/
+WxrW5hpcyczV42NJUfVVZP,MATH level 5,Human_Top Performer,0.9,,,,,,,,,Terence Tao three-time IMO gold medalist,https://arxiv.org/pdf/2103.03874v1
+d6Kz3aplBPNTcltZaegfwR,MATH level 5,Human_Skilled Generalist,0.4,,,,,,,,,one computer science PhD student,https://arxiv.org/pdf/2103.03874v1
+DnuiHshxVQxmsPA0xXU3T6,MMLU,Human_Domain Expert,0.898,,,,,,,,,score is an estimation from the authors,https://arxiv.org/pdf/2009.03300v3
+XdgskhgVlUozrYU3AMJ92L,MMLU,Human_Average Human,0.345,,,,,,,,,MTurk,https://arxiv.org/pdf/2009.03300v3
+H6ZvFE9xqh5WXehyFNsuTh,ScienceQA,Human_Average Human,0.884,,,,,,,,,MTurk with high school or higher degree and who have passed the qualification examples,https://arxiv.org/pdf/2209.09513
+ypaKUVMxqjH6giLOKSzUVs,OSWorld,Human_Skilled Generalist,0.724,,,,,,,,,Computer science college students but not familiar with the software,https://arxiv.org/pdf/2404.07972
+KTvCgqwzPB4s1b8EeRacBL,PRBench Finance,Human_Committee of Domain Experts,0.796,,,,,,,,,agreement between human experts,https://arxiv.org/pdf/2511.11562v1
+9g3QM1JBf0FACqTzP6pDSg,TriviaQA,Human_Average Human,0.797,,,,,,,,,human performance level,https://arxiv.org/pdf/1705.03551v2
+3rr0Jth96UAFvKngnMGfbq,HellaSwag,Human_Committee of Average Humans,0.956,,,,,,,,,majority vote of 5 crowd workers (MTurk),https://aclanthology.org/P19-1472.pdf
+ZxRIyp2GxXqZ8qjVPc4nHO,OpenBookQA,Human_Average Human,0.92,,,,,,,,,probability from random human subjects,https://arxiv.org/pdf/1809.02789
+jVmpdQo5nUZwLhgDTwz8VE,PIQA,Human_Committee of Skilled Generalists,0.949,,,,,,,,,majority vote of top annotators,https://arxiv.org/pdf/1911.11641
+0cWSRs2P0NU8R0w7tbstVX,SimpleBench,Human_Average Human,0.837,,,,,,,,,nine non-specialized humans,https://simple-bench.com/
+smyfQZB5lCygMDk5QxPVA3,VPCT,Human_Average Human,1,,,,,,,,,three volunteers,EpochAI
+afBUU2lsqJqbpE9mM7o8CT,WinoGrande,Human_Committee of Average Humans,0.94,,,,,,,,,majority vote of crowd workers (MTurk),https://arxiv.org/pdf/1907.10641
+afBUU2lsqJsjcid89928CT,ARC-AGI,Human_Average Human,0.77,,,,,,,,,MTurk,https://arcprize.org/leaderboard
+SU78uhHsqJqbpE9mM7o8CT,ARC-AGI,Human_Skilled Generalist,0.98,,,,,,,,,STEM Graduates,https://arcprize.org/leaderboard
+aNSJ9adsqJqbpE9mM7o8CT,ARC-AGI,Human_Committee of Average Humans,0.98,,,,,,,,,Human panel (at least two participants solved one or more sub-pairs within their first two attempts),https://arcprize.org/leaderboard
+afBUU2jxosaNJS8301o8CT,WinoGrande,Human_Committee of Domain Experts,1,,,,,,,,,filler baseline,
+aANDO789nJqbpE9mM7o8CT,WinoGrande,Human_Domain Expert,1,,,,,,,,,filler baseline,
+aANDO789nJqbpE9mM7o8CT,WinoGrande,Human_Skilled Generalist,1,,,,,,,,,filler baseline,
+afBUU2jxosaNJS8301o8CT,HellaSwag,Human_Committee of Domain Experts,1,,,,,,,,,filler baseline,
+aANDO789nJqbpE9mM7o8CT,HellaSwag,Human_Domain Expert,1,,,,,,,,,filler baseline,
+aANDO789nJqbpE9mM7o8CT,HellaSwag,Human_Skilled Generalist,1,,,,,,,,,filler baseline,
+afBUU2jxosaNJS8301o8CT,VPCT,Human_Committee of Domain Experts,1,,,,,,,,,filler baseline,
+aANDO789nJqbpE9mM7o8CT,VPCT,Human_Domain Expert,1,,,,,,,,,filler baseline,
+aANDO789nJqbpE9mM7o8CT,VPCT,Human_Skilled Generalist,1,,,,,,,,,filler baseline,
+afBUU2jxosaNJS8301o8CT,ARC-AGI,Human_Committee of Domain Experts,1,,,,,,,,,filler baseline,
+aANDO789nJqbpE9mM7o8CT,ARC-AGI,Human_Domain Expert,1,,,,,,,,,filler baseline,
+afBUU2jxosaNJS8301o8CT,OpenBookQA,Human_Committee of Domain Experts,1,,,,,,,,,filler baseline,
+aANDO789nJqbpE9mM7o8CT,OpenBookQA,Human_Domain Expert,1,,,,,,,,,filler baseline,
+aANDO789nJqbpE9mM7o8CT,OpenBookQA,Human_Skilled Generalist,1,,,,,,,,,filler baseline,
+
