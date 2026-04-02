@@ -1,0 +1,434 @@
+import pandas as pd
+
+#########################
+# load benchmark data
+#########################
+
+# internal benchmark data
+epoch_data = pd.read_csv("data/benchmarks_runs.csv")[["task", "model", "Best score (across scorers)"]]
+epoch_data = epoch_data.rename(columns={"task": "benchmark", "Best score (across scorers)": "performance"})
+epoch_data["source"] = "Epoch evaluations"
+
+df_gpqa = epoch_data[epoch_data["benchmark"] == "GPQA diamond"]
+df_fm_private = epoch_data[epoch_data["benchmark"] == "FrontierMath-2025-02-28-Private"]
+df_math = epoch_data[epoch_data["benchmark"] == "MATH level 5"]
+df_aime = epoch_data[epoch_data["benchmark"] == "OTIS Mock AIME 2024-2025"]
+df_swebenchver = epoch_data[epoch_data["benchmark"] == "SWE-Bench verified"]
+df_fm_tier4 = epoch_data[epoch_data["benchmark"] == "FrontierMath-Tier-4-2025-07-01-Private"]
+
+# external benchmark data
+df_prbench = pd.read_csv("data/external_benchmark_prbenchfinance.csv")[["Model version", "Score", "Source"]]
+df_prbench = df_prbench.rename(columns={"Model version": "model", "Score": "performance", "Source": "source"})
+df_prbench.dropna(inplace=True)
+df_prbench["benchmark"] = "PRBench Finance"
+df_prbench["performance"] = pd.to_numeric(df_prbench["performance"], errors="raise")
+#df_prbench["performance"] = pd.to_numeric(df_prbench["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_aider = pd.read_csv("data/external_benchmark_aider_polyglot.csv")[["Model version", "Percent correct", "Source"]]
+df_aider = df_aider.rename(columns={"Model version": "model", "Percent correct": "performance", "Source": "source"})
+df_aider.dropna(inplace=True)
+df_aider["benchmark"] = "Aider polyglot"
+df_aider["performance"] = df_aider["performance"] / 100 # convert to fraction
+
+df_anli = pd.read_csv("data/external_benchmark_anli.csv")[["Model version", "Score", "Source"]]
+df_anli = df_anli.rename(columns={"Model version": "model", "Score": "performance", "Source": "source"})
+df_anli.dropna(inplace=True)
+df_anli["benchmark"] = "ANLI"
+df_anli["performance"] = pd.to_numeric(df_anli["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_arcagi = pd.read_csv("data/external_benchmark_arc_agi.csv")[["Model version", "Score", "Source"]]
+df_arcagi = df_arcagi.rename(columns={"Model version": "model", "Score": "performance", "Source": "source"})
+df_arcagi.dropna(inplace=True)
+df_arcagi["benchmark"] = "ARC-AGI"
+df_arcagi["performance"] = pd.to_numeric(df_arcagi["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_arcai2 = pd.read_csv("data/external_benchmark_arc_ai2.csv")[["Model version", "Challenge score", "Source"]]
+df_arcai2 = df_arcai2.rename(columns={"Model version": "model", "Challenge score": "performance", "Source": "source"})
+df_arcai2.dropna(inplace=True)
+df_arcai2["benchmark"] = "ARC AI2"
+df_arcai2["performance"] = pd.to_numeric(df_arcai2["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_balrog = pd.read_csv("data/external_benchmark_balrog.csv")[["Model version", "Average progress"]]
+df_balrog = df_balrog.rename(columns={"Model version": "model", "Average progress": "performance", "Source": "source"})
+df_balrog.dropna(inplace=True)
+df_balrog["benchmark"] = "Balrog"
+df_balrog["performance"] = pd.to_numeric(df_balrog["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_bbh = pd.read_csv("data/external_benchmark_bbh.csv")[["Model version", "Average", "Source"]]
+df_bbh = df_bbh.rename(columns={"Model version": "model", "Average": "performance", "Source": "source"})
+df_bbh.dropna(inplace=True)
+df_bbh["benchmark"] = "BBH"
+df_bbh["performance"] = pd.to_numeric(df_bbh["performance"].str.rstrip('%'), errors="raise") / 100
+
+# comment out boolq because it's a duplicate of superglue
+# df_boolq = pd.read_csv("data/external_benchmark_boolq.csv")[["Model version", "Score", "Source"]]
+# df_boolq = df_boolq.rename(columns={"Model version": "model", "Score": "performance", "Source": "source"})
+# df_boolq.dropna(inplace=True)
+# df_boolq["benchmark"] = "BoolQ"
+# df_boolq["performance"] = pd.to_numeric(df_boolq["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_cadeval = pd.read_csv("data/external_benchmark_cadeval.csv")[["Model version", "Overall pass (%)", "Source"]]
+df_cadeval = df_cadeval.rename(columns={"Model version": "model", "Overall pass (%)": "performance", "Source": "source"})
+df_cadeval.dropna(inplace=True)
+df_cadeval["benchmark"] = "CadEval"
+df_cadeval["performance"] = pd.to_numeric(df_cadeval["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_csqa2 = pd.read_csv("data/external_benchmark_csqa2.csv")[["Model version", "Score", "Source"]]
+df_csqa2 = df_csqa2.rename(columns={"Model version": "model", "Score": "performance", "Source": "source"})
+df_csqa2.dropna(inplace=True)
+df_csqa2["benchmark"] = "CSQA2"
+df_csqa2["performance"] = pd.to_numeric(df_csqa2["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_cybench = pd.read_csv("data/external_benchmark_cybench.csv")[["Model version", "Unguided % Solved", "Source"]]
+df_cybench = df_cybench.rename(columns={"Model version": "model", "Unguided % Solved": "performance", "Source": "source"})
+df_cybench.dropna(inplace=True)
+df_cybench["benchmark"] = "Cybench"
+df_cybench["performance"] = pd.to_numeric(df_cybench["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_deepresearch = pd.read_csv("data/external_benchmark_deepresearch.csv")[["Model version", "Average score", "Source"]]
+df_deepresearch = df_deepresearch.rename(columns={"Model version": "model", "Average score": "performance", "Source": "source"})
+df_deepresearch.dropna(inplace=True)
+df_deepresearch["benchmark"] = "DeepResearch Bench"
+df_deepresearch["performance"] = pd.to_numeric(df_deepresearch["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_factorio = pd.read_csv("data/external_benchmark_factorio_learning_environment.csv")[["Model version", "Lab Success %", "Source"]]
+df_factorio = df_factorio.rename(columns={"Model version": "model", "Lab Success %": "performance", "Source": "source"})
+df_factorio.dropna(inplace=True)
+df_factorio["benchmark"] = "Factorio learning environment"
+df_factorio["performance"] = pd.to_numeric(df_factorio["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_fiction = pd.read_csv("data/external_benchmark_fictionlivebench.csv")[["Model version", "16k token score", "Source"]]
+df_fiction = df_fiction.rename(columns={"Model version": "model", "16k token score": "performance", "Source": "source"})
+df_fiction.dropna(inplace=True)
+df_fiction["benchmark"] = "Fiction.LiveBench"
+df_fiction["performance"] = pd.to_numeric(df_fiction["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_geobench = pd.read_csv("data/external_benchmark_geobench.csv")[["Model version", "ACW Country %", "Source"]]
+df_geobench = df_geobench.rename(columns={"Model version": "model", "ACW Country %": "performance", "Source": "source"})
+df_geobench.dropna(inplace=True)
+df_geobench["benchmark"] = "GeoBench"
+df_geobench["performance"] = pd.to_numeric(df_geobench["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_gsm8k = pd.read_csv("data/external_benchmark_gsm8k.csv")[["Model version", "EM", "Source"]]
+df_gsm8k = df_gsm8k.rename(columns={"Model version": "model", "EM": "performance", "Source": "source"})
+df_gsm8k.dropna(inplace=True)
+df_gsm8k["benchmark"] = "GSM8K"
+df_gsm8k["performance"] = pd.to_numeric(df_gsm8k["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_gsobench = pd.read_csv("data/external_benchmark_gso_bench.csv")[["Model version", "Score OPT@1", "Source"]]
+df_gsobench = df_gsobench.rename(columns={"Model version": "model", "Score OPT@1": "performance", "Source": "source"})
+df_gsobench.dropna(inplace=True)
+df_gsobench["benchmark"] = "GSO-Bench"
+df_gsobench["performance"] = pd.to_numeric(df_gsobench["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_hellaswag = pd.read_csv("data/external_benchmark_hellaswag.csv")[["Model version", "Overall accuracy", "Source"]]
+df_hellaswag = df_hellaswag.rename(columns={"Model version": "model", "Overall accuracy": "performance", "Source": "source"})
+df_hellaswag.dropna(inplace=True)
+df_hellaswag["benchmark"] = "HellaSwag"
+df_hellaswag["performance"] = pd.to_numeric(df_hellaswag["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_lambada = pd.read_csv("data/external_benchmark_lambada.csv")[["Model version", "Score", "Source"]]
+df_lambada = df_lambada.rename(columns={"Model version": "model", "Score": "performance", "Source": "source"})
+df_lambada.dropna(inplace=True)
+df_lambada["benchmark"] = "LAMBADA"
+df_lambada["performance"] = pd.to_numeric(df_lambada["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_lm_writing = pd.read_csv("data/external_benchmark_lech_mazur_writing.csv")[["Model version", "Mean score", "Source"]]
+df_lm_writing = df_lm_writing.rename(columns={"Model version": "model", "Mean score": "performance", "Source": "source"})
+df_lm_writing.dropna(inplace=True)
+df_lm_writing["benchmark"] = "Lech Mazur Writing"
+df_lm_writing["performance"] = df_lm_writing["performance"] / 10
+
+df_livebench = pd.read_csv("data/external_benchmark_livebench.csv")[["Model version", "Global average", "Source"]]
+df_livebench = df_livebench.rename(columns={"Model version": "model", "Global average": "performance", "Source": "source"})
+df_livebench.dropna(inplace=True)
+df_livebench["benchmark"] = "LiveBench"
+df_livebench["performance"] = df_livebench["performance"] / 100
+
+# MCBench commented out - arena winrate metric doesn't fit well with benchmark stitching approach
+# df_mcbench = pd.read_csv("data/external_benchmark_mcbench.csv")[["Model version", "Win rate", "Source"]]
+# df_mcbench = df_mcbench.rename(columns={"Model version": "model", "Win rate": "performance", "Source": "source"})
+# df_mcbench.dropna(inplace=True)
+# df_mcbench["benchmark"] = "MCBench"
+# df_mcbench["performance"] = pd.to_numeric(df_mcbench["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_mmlu = pd.read_csv("data/external_benchmark_mmlu.csv")[["Model version", "EM", "Source"]]
+df_mmlu = df_mmlu.rename(columns={"Model version": "model", "EM": "performance", "Source": "source"})
+df_mmlu.dropna(inplace=True)
+df_mmlu["benchmark"] = "MMLU"
+df_mmlu["performance"] = pd.to_numeric(df_mmlu["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_openbook = pd.read_csv("data/external_benchmark_openbookqa.csv")[["Model version", "Accuracy", "Source"]]
+df_openbook = df_openbook.rename(columns={"Model version": "model", "Accuracy": "performance", "Source": "source"})
+df_openbook.dropna(inplace=True)
+df_openbook["benchmark"] = "OpenBookQA"
+df_openbook["performance"] = pd.to_numeric(df_openbook["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_osworld = pd.read_csv("data/external_benchmark_os_world.csv")[["Model version", "Score", "Source"]]
+df_osworld = df_osworld.rename(columns={"Model version": "model", "Score": "performance", "Source": "source"})
+df_osworld.dropna(inplace=True)
+df_osworld["benchmark"] = "OSWorld"
+df_osworld["performance"] = pd.to_numeric(df_osworld["performance"], errors="raise") / 100
+
+df_osuniverse = pd.read_csv("data/external_benchmark_osuniverse.csv")[["Model version", "Weighted Score", "Source"]]
+df_osuniverse = df_osuniverse.rename(columns={"Model version": "model", "Weighted Score": "performance", "Source": "source"})
+df_osuniverse.dropna(inplace=True)
+df_osuniverse["benchmark"] = "OSUniverse"
+df_osuniverse["performance"] = pd.to_numeric(df_osuniverse["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_piqa = pd.read_csv("data/external_benchmark_piqa.csv")[["Model version", "Score", "Source"]]
+df_piqa = df_piqa.rename(columns={"Model version": "model", "Score": "performance", "Source": "source"})
+df_piqa.dropna(inplace=True)
+df_piqa["benchmark"] = "PIQA"
+df_piqa["performance"] = pd.to_numeric(df_piqa["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_scienceqa = pd.read_csv("data/external_benchmark_scienceqa.csv")[["Model version", "Score", "Source"]]
+df_scienceqa = df_scienceqa.rename(columns={"Model version": "model", "Score": "performance", "Source": "source"})
+df_scienceqa.dropna(inplace=True)
+df_scienceqa["benchmark"] = "ScienceQA"
+df_scienceqa["performance"] = pd.to_numeric(df_scienceqa["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_simple = pd.read_csv("data/external_benchmark_simple_bench.csv")[["Model version", "Score (AVG@5)", "Source"]]
+df_simple = df_simple.rename(columns={"Model version": "model", "Score (AVG@5)": "performance", "Source": "source"})
+df_simple.dropna(inplace=True)
+df_simple["benchmark"] = "SimpleBench"
+df_simple["performance"] = pd.to_numeric(df_simple["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_superglue = pd.read_csv("data/external_benchmark_superglue.csv")[["Model version", "Score", "Source"]]
+df_superglue = df_superglue.rename(columns={"Model version": "model", "Score": "performance", "Source": "source"})
+df_superglue.dropna(inplace=True)
+df_superglue["benchmark"] = "SuperGLUE"
+df_superglue["performance"] = pd.to_numeric(df_superglue["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_terminal = pd.read_csv("data/external_benchmark_terminal_bench.csv")[["Model version", "Accuracy mean", "Source"]]
+df_terminal = df_terminal.rename(columns={"Model version": "model", "Accuracy mean": "performance", "Source": "source"})
+df_terminal.dropna(inplace=True)
+df_terminal["benchmark"] = "Terminal Bench"
+df_terminal["performance"] = pd.to_numeric(df_terminal["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_the_agent_company = pd.read_csv("data/external_benchmark_the_agent_company.csv")[["Model version", "% Resolved", "Source"]]
+df_the_agent_company = df_the_agent_company.rename(columns={"Model version": "model", "% Resolved": "performance", "Source": "source"})
+df_the_agent_company.dropna(inplace=True)
+df_the_agent_company["benchmark"] = "The Agent Company"
+df_the_agent_company["performance"] = pd.to_numeric(df_the_agent_company["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_trivia = pd.read_csv("data/external_benchmark_triviaqa.csv")[["Model version", "EM", "Source"]]
+df_trivia = df_trivia.rename(columns={"Model version": "model", "EM": "performance", "Source": "source"})
+df_trivia.dropna(inplace=True)
+df_trivia["benchmark"] = "TriviaQA"
+df_trivia["performance"] = pd.to_numeric(df_trivia["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_videomme = pd.read_csv("data/external_benchmark_videomme.csv")[["Model version", "Overall (no subtitles)", "Source"]]
+df_videomme = df_videomme.rename(columns={"Model version": "model", "Overall (no subtitles)": "performance", "Source": "source"})
+df_videomme.dropna(inplace=True)
+df_videomme["benchmark"] = "VideoMME"
+df_videomme["performance"] = pd.to_numeric(df_videomme["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_vpct = pd.read_csv("data/external_benchmark_vpct.csv")[["Model version", "Correct", "Source"]]
+df_vpct = df_vpct.rename(columns={"Model version": "model", "Correct": "performance", "Source": "source"})
+df_vpct.dropna(inplace=True)
+df_vpct["benchmark"] = "VPCT"
+df_vpct["performance"] = pd.to_numeric(df_vpct["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_weirdml = pd.read_csv("data/external_benchmark_weirdml.csv")[["Model version", "Accuracy", "Source"]]
+df_weirdml = df_weirdml.rename(columns={"Model version": "model", "Accuracy": "performance", "Source": "source"})
+df_weirdml.dropna(inplace=True)
+df_weirdml["benchmark"] = "WeirdML"
+df_weirdml["performance"] = pd.to_numeric(df_weirdml["performance"].str.rstrip('%'), errors="raise") / 100
+
+df_winogrande = pd.read_csv("data/external_benchmark_winogrande.csv")[["Model version", "Accuracy", "Source"]]
+df_winogrande = df_winogrande.rename(columns={"Model version": "model", "Accuracy": "performance", "Source": "source"})
+df_winogrande.dropna(inplace=True)
+df_winogrande["benchmark"] = "Winogrande"
+df_winogrande["performance"] = pd.to_numeric(df_winogrande["performance"].str.rstrip('%'), errors="raise") / 100
+
+#########################
+# data processing and filterings
+#########################
+benchmarks = [
+    df_prbench, # PR Bench Finance 
+    df_gpqa, # https://www.anthropic.com/news/claude-3-5-sonnet specifically GPQA diamond
+    df_fm_private, # not public. but probably OpenAI models have hill climbed on it to some extent. will say that it has been hill-climbed on
+    df_math, # minerva https://arxiv.org/abs/2206.14858
+    df_aime, # https://openai.com/index/introducing-o3-and-o4-mini/
+    df_fm_tier4,
+    df_swebenchver, # definitely optimised for
+    df_aider, # https://openai.com/index/gpt-4-1/ so maybe?
+    df_anli, 
+    df_arcagi, # GPT-3 https://arxiv.org/abs/2005.14165 #Commonsense
+    #df_arcai2, 
+    df_balrog, # who's even heard of this?
+    df_bbh, # chinchilla https://arxiv.org/abs/2203.15556
+    #df_boolq, # duplicate - boolq is part of superglue #Commonsense
+    df_cadeval, # never even heard of this, also seems pretty hard to find on google. idk how we even found out about this! https://willpatrick.xyz/cadevalresults_20250422_095709/
+    #df_csqa2,
+    df_cybench, # probably? e.g. claude 3.7 sonnet. https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf it's one of their RSP evals though, so maybe they have some disincentive to do well on this
+    df_deepresearch, # really new, probably not
+    df_factorio, # probably not for most
+    df_fiction, 
+    df_geobench, # probably not?
+    df_gsm8k, 
+    df_gsobench, # probably not, really new! https://x.com/slimshetty_/status/1932491280971608253
+    df_hellaswag, # https://cdn.openai.com/papers/gpt-4.pdf #Commonsense
+    df_lambada, 
+    df_lm_writing,
+    df_livebench,
+    df_mmlu, # https://cdn.openai.com/papers/gpt-4.pdf
+    df_openbook, # GPT-3 https://arxiv.org/abs/2005.14165 #Commonsense
+    df_osworld, # maybe? https://www.anthropic.com/news/3-5-models-and-computer-use
+    df_osuniverse, # seems likely very sensitive to the specific agent scaffold, messes up the fit
+    df_piqa, #Commonsense
+    df_scienceqa, 
+    df_simple, # probably not #Commonsense
+    #df_superglue,
+    df_terminal, # mildly since very recent
+    df_the_agent_company, 
+    df_trivia, # GPT-3 https://arxiv.org/abs/2005.14165
+    df_videomme,
+    df_vpct, # probably not #Commonsense
+    df_weirdml, # probably not
+    df_winogrande, # https://cdn.openai.com/papers/gpt-4.pdf #Commonsense
+]
+
+# benchmark release dates
+bench_dates = pd.read_csv("data/benchmark_optim.csv")
+bench_dates['benchmark'] = bench_dates['benchmark'].astype(str).str.strip()
+### Normalize boolean-like columns from the sheet
+for _col in ['optimized_for', 'is_math', 'is_coding']:
+    if _col in bench_dates.columns:
+        if bench_dates[_col].dtype != bool:
+            bench_dates[_col] = (
+                bench_dates[_col]
+                .astype(str)
+                .str.strip()
+                .str.upper()
+                .isin(['TRUE', '1', 'YES'])
+            )
+
+scores_df = pd.concat(benchmarks, ignore_index=True)
+scores_df['benchmark'] = scores_df['benchmark'].astype(str).str.strip()
+
+#########################
+# add human baselines (pseudo-models)
+df_human = pd.read_csv("data/human_runs.csv")[["task", "model", "performance", "source"]]
+df_human = df_human.rename(columns={"task": "benchmark", "model": "model", "performance": "performance", "source": "source"})
+required_cols = ["model", "benchmark", "performance", "source"]
+df_human = df_human[required_cols].copy()
+df_human["model"] = df_human["model"].astype(str).str.strip()
+df_human["performance"] = pd.to_numeric(df_human["performance"], errors="coerce")
+
+scores_df = pd.concat([scores_df, df_human], ignore_index=True)
+print(f"Loaded human baselines: {len(df_human)} rows added to scores_df")
+
+# Merge available benchmark metadata in one pass
+merge_cols = ['benchmark']
+for _col in ['optimized_for', 'is_math', 'is_coding']:
+    if _col in bench_dates.columns:
+        merge_cols.append(_col)
+
+scores_df = scores_df.merge(bench_dates[merge_cols],on='benchmark',how='left')
+
+# Standardize column names and defaults
+if 'optimized_for' in scores_df.columns:
+    scores_df.rename(columns={'optimized_for': 'optimized'}, inplace=True)
+
+# Ensure boolean-like columns use pandas BooleanDtype and avoid FutureWarning on fillna
+for _col in ['optimized', 'is_math', 'is_coding']:
+    if _col not in scores_df.columns:
+        scores_df[_col] = pd.Series(False, index=scores_df.index, dtype='boolean')
+    else:
+        # Convert to nullable BooleanDtype first, then fill
+        scores_df[_col] = scores_df[_col].astype('boolean')
+        scores_df[_col] = scores_df[_col].fillna(False)
+raw_perf = scores_df['performance'].copy()
+scores_df['performance'] = pd.to_numeric(scores_df['performance'], errors='coerce')
+dropped = scores_df[ raw_perf.notna() & scores_df['performance'].isna() ]
+print("null performances after coercion:", scores_df['performance'].isna().sum())
+
+unique_benchmarks = scores_df['benchmark'].unique()
+benchmark_to_id = {benchmark: f"b{i+1}" for i, benchmark in enumerate(unique_benchmarks)}
+
+unique_models = scores_df['model'].unique()
+model_to_id = {model: f"m{i+1}" for i, model in enumerate(unique_models)}
+
+scores_df['benchmark_id'] = scores_df['benchmark'].map(benchmark_to_id)
+scores_df['model_id'] = scores_df['model'].map(model_to_id)
+scores_df = scores_df[['benchmark_id', 'benchmark', 'model_id', 'model', 'performance', 'optimized', 'is_math', 'is_coding', 'source']]
+
+# Count the number of benchmarks per model
+model_benchmark_counts = scores_df.groupby('model')['benchmark'].nunique()
+
+# Filter out models that are only evaluated on N benchmarks | (keep humans regardless of benchmark count)
+#models_to_keep = model_benchmark_counts[model_benchmark_counts > 3].index # change number of benchmarks evaluated on, default 1
+HUMAN_PREFIX = "Human"
+HUMAN_GROUPS = {
+    "Human_Domain Expert",
+    "Human_Committee of Domain Experts",
+    "Human_Skilled Generalist",
+    "Human_Committee of Skilled Generalists",
+    "Human_Average Human",
+    "Human_Committee of Average Humans",
+    "Human_Top Performer",
+    "Human_High School Competitor",
+    "Human_High School Top Performer",
+}
+models_to_keep = model_benchmark_counts[(model_benchmark_counts > 3) |(model_benchmark_counts.index.str.startswith(HUMAN_PREFIX))].index
+scores_df = scores_df[scores_df['model'].isin(models_to_keep)]
+print("after filter num benchmarks", len(scores_df))
+
+# After filtering, update the unique models and model_to_id mapping
+unique_benchmarks = scores_df['benchmark'].unique()
+benchmark_to_id = {benchmark: f"b{i+1}" for i, benchmark in enumerate(unique_benchmarks)}
+
+# Reset the model IDs after filtering
+unique_models = scores_df['model'].unique()
+model_to_id = {model: f"m{i+1}" for i, model in enumerate(unique_models)}
+
+# Apply the updated mappings
+scores_df['benchmark_id'] = scores_df['benchmark'].map(benchmark_to_id)
+scores_df['model_id'] = scores_df['model'].map(model_to_id)
+scores_df = scores_df[['benchmark_id', 'benchmark', 'model_id', 'model', 'performance', 'optimized', 'is_math', 'is_coding', 'source']]
+
+df_model = pd.read_csv("data/model_versions.csv")[["id", "Model", "Version release date"]]
+df_model = df_model.rename(columns={"id": "model", "Version release date": "date"})
+scores_df = scores_df.merge(df_model, on="model")
+print("after merge with model versions", len(scores_df))
+
+# Filter to keep only models from November 2022 onwards (ChatGPT era) but keep all humans
+START_DATE_FILTER = '2022-11-01' # None
+if START_DATE_FILTER is not None:
+    cutoff = pd.to_datetime(START_DATE_FILTER)
+    mask_human = scores_df["model"].isin(HUMAN_GROUPS)
+    scores_df['date'] = pd.to_datetime(scores_df['date'], errors='coerce')
+    scores_df = scores_df[(scores_df['date'] >= pd.to_datetime(START_DATE_FILTER)) | (mask_human) ].copy()
+    print(f"after date filter (>= {START_DATE_FILTER})", len(scores_df))
+scores_df = scores_df.merge(
+    bench_dates[['benchmark', 'benchmark_release_date']],
+    on='benchmark',
+    how='left'
+)
+scores_df['benchmark_release_date'] = pd.to_datetime(scores_df['benchmark_release_date'])
+print("after merge with benchmark dates", len(scores_df))
+
+print(f"Original number of rows: {len(scores_df)}")
+# Group by model and benchmark, then apply the aggregation.
+# We use gmean for the performance score and keep the 'first' value for metadata columns.
+scores_df_aggregated = scores_df.groupby(['model_id', 'benchmark_id']).agg({
+    'performance': "max", #gmean, "max"
+    'benchmark': 'first',
+    'benchmark_release_date': 'first',
+    'optimized': 'first',
+    'is_math': 'first',
+    'is_coding': 'first',
+    'model': 'first',
+    'date': 'first',
+    'source': 'first',
+}).reset_index()
+
+print(f"Number of rows after aggregation: {len(scores_df_aggregated)}")
+
+scores_df = scores_df_aggregated
+
+#if __name__ == "__main__":
+    #print(df_prbench)
+    #print(scores_df)
