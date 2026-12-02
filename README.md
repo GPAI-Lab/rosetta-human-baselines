@@ -75,7 +75,7 @@ Rosetta assumes one latent factor of capability behind all tasks. Humans do resp
 
 The main analysis therefore filters to benchmarks where the human and AI difficulty axes are roughly aligned, removing eight of thirty-eight entirely, model scores included: ARC-AGI, TriviaQA, HellaSwag, OpenBookQA, PIQA, SimpleBench, VPCT and WinoGrande. The committed `data_loader.py` still lists them in the `benchmarks` array, most tagged `#Commonsense`; comment them out for the main run, leave them in for Appendix 3.
 
-`analysis/` holds the exploratory attempt at the obvious alternative, several latent axes instead of one: PCA, probabilistic PCA, exploratory MIRT, and a bifactor MIRT with a Schmid-Leiman transformation. It stayed exploratory. That line of work continues properly in [`Multiaxis_ECI`](https://github.com/General-Purpose-AI-Policy-Lab/Multiaxis_ECI), which rebuilds the index as a Bayesian K-axis Beta-MIRT and fits the human tiers inside the model rather than plotting them on top. Nothing in `analysis/` feeds the post's figures.
+`analysis/` holds the exploratory attempt at the obvious alternative, several latent axes instead of one: PCA, probabilistic PCA, exploratory MIRT, and a bifactor MIRT with a Schmid-Leiman transformation. It stayed exploratory. That line of work continues properly in [`Multiaxis_ECI`](https://github.com/GPAI-Lab/Multiaxis_ECI), which rebuilds the index as a Bayesian K-axis Beta-MIRT and fits the human tiers inside the model rather than plotting them on top. Nothing in `analysis/` feeds the post's figures.
 
 ## Limitations
 

@@ -1,6 +1,6 @@
 # NOTICE
 
-Copyright (c) 2026 General-Purpose AI Policy Lab.
+Copyright (c) 2026 General-Purpose AI Lab.
 SPDX-License-Identifier: CC-BY-4.0
 
 The `LICENSE` file carries the full CC-BY-4.0 legal code. It covers what this
@@ -8,8 +8,8 @@ project adds: the human baseline tables under `data/`, the modifications to the
 loading and fitting modules, and the notebooks under `analysis/`. Suggested
 attribution:
 
-> General-Purpose AI Policy Lab, "Rosetta Human Baselines", CC-BY-4.0,
-> <https://github.com/General-Purpose-AI-Policy-Lab/rosetta-human-baselines>
+> General-Purpose AI Lab, "Rosetta Human Baselines", CC-BY-4.0,
+> <https://github.com/GPAI-Lab/rosetta-human-baselines>
 
 No warranty of any kind is given; the material is offered as-is.
 
@@ -54,6 +54,6 @@ ICML 2025 ([arXiv 2506.13776](https://arxiv.org/abs/2506.13776)).
 ## Attribution when citing
 
 > Human expertise baselines on the Rosetta Stone capability scale, by the
-> General-Purpose AI Policy Lab (CC-BY-4.0), built on `benchmark-stitching`
+> General-Purpose AI Lab (CC-BY-4.0), built on `benchmark-stitching`
 > (MIT, Epoch AI) over benchmark scores from Epoch AI (CC-BY) and Scale AI,
 > with human baselines attributed per row.
